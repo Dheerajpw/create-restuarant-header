@@ -1,25 +1,14 @@
+
 import "./Header.css";
 
 function Header() {
   return (
     <header className="header">
-      <div className="logo">Food Order</div>
+      <div className="logo">ReactMeals</div>
 
-      <nav className="navigation">
-        <ul>
-          <li>
-            <a href="/">Home</a>
-          </li>
-          <li>
-            <a href="/">Meals</a>
-          </li>
-          <li>
-            <a href="/">About</a>
-          </li>
-        </ul>
-      </nav>
-
-      <button className="cart-button">Cart (0)</button>
+      <button className="cart-button">
+        Your Cart
+      </button>
     </header>
   );
 }
