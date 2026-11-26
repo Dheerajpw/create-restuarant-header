@@ -1,3 +1,4 @@
+
 import "./Meals.css";
 
 const DUMMY_MEALS = [
@@ -28,6 +29,10 @@ const DUMMY_MEALS = [
 ];
 
 function Meals() {
+  function submitHandler(event) {
+    event.preventDefault();
+  }
+
   return (
     <section className="meals">
       {DUMMY_MEALS.map((meal) => (
@@ -41,6 +46,22 @@ function Meals() {
               ${meal.price.toFixed(2)}
             </p>
           </div>
+
+          <form onSubmit={submitHandler}>
+            <div className="meal-form">
+              <label htmlFor={meal.id}>Amount</label>
+              <input
+                id={meal.id}
+                type="number"
+                min="1"
+                max="5"
+                step="1"
+                defaultValue="1"
+              />
+            </div>
+
+            <button type="submit">+ ADD</button>
+          </form>
         </div>
       ))}
     </section>
