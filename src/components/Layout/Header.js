@@ -1,14 +1,18 @@
 
 import "./Header.css";
 
-function Header() {
+function Header(props) {
   return (
     <header className="header">
       <div className="logo">ReactMeals</div>
 
-      <button className="cart-button">
-        Your Cart
-      </button>
+      <button
+  className="cart-button"
+  onClick={props.onShowCart}
+>
+  <span>Your Cart</span>
+  <span className="cart-badge">3</span>
+</button>
     </header>
   );
 }

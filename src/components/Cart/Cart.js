@@ -4,7 +4,7 @@ import ReactDOM from "react-dom";
 import "./Cart.css";
 import CartItem from "./CartItem";
 
-function Cart() {
+function Cart(props) {
   const cartItems = (
     <ul className="cart-items">
       <CartItem
@@ -50,8 +50,16 @@ function Cart() {
         </div>
 
         <div className="cart-actions">
-          <button className="cart-close">Close</button>
-          <button className="cart-order">Order</button>
+          <button
+            className="cart-close"
+            onClick={props.onClose}
+          >
+            Close
+          </button>
+
+          <button className="cart-order">
+            Order
+          </button>
         </div>
       </div>
     </div>,
