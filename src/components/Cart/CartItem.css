@@ -25,6 +25,30 @@
   font-size: 1.1rem;
 }
 
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-item-actions button {
+  font: inherit;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #8a2b06;
+  border: 1px solid #8a2b06;
+  background-color: transparent;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cart-item-actions button:hover {
+  background-color: #8a2b06;
+  color: white;
+}
+
 .cart-item-amount {
   font-weight: bold;
   border: 1px solid #ccc;

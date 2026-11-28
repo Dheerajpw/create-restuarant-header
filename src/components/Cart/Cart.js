@@ -1,39 +1,26 @@
 
-import React from "react";
+import React, { useContext } from "react";
 import ReactDOM from "react-dom";
 import "./Cart.css";
 import CartItem from "./CartItem";
+import CartContext from "../../store/CartContext";
 
 function Cart(props) {
+  const cartCtx = useContext(CartContext);
+
   const cartItems = (
     <ul className="cart-items">
-      <CartItem
-        name="Sushi"
-        description="Finest fish and veggies"
-        price={22.99}
-        amount={1}
-      />
-
-      <CartItem
-        name="Schnitzel"
-        description="A german specialty!"
-        price={16.5}
-        amount={1}
-      />
-
-      <CartItem
-        name="Barbecue Burger"
-        description="American, raw, meaty"
-        price={12.99}
-        amount={1}
-      />
-
-      <CartItem
-        name="Green Bowl"
-        description="Healthy and green."
-        price={18.99}
-        amount={1}
-      />
+      {cartCtx.items.map((item) => (
+        <CartItem
+          key={item.id}
+          name={item.name}
+          description={item.description}
+          price={item.price}
+          amount={item.amount}
+          onAdd={() => cartCtx.addItem(item)}
+onRemove={() => cartCtx.removeItem(item.id)}
+        />
+      ))}
     </ul>
   );
 
@@ -46,7 +33,7 @@ function Cart(props) {
 
         <div className="cart-total">
           <span>Total Amount</span>
-          <span>$35.62</span>
+          <span>${cartCtx.totalAmount.toFixed(2)}</span>
         </div>
 
         <div className="cart-actions">

@@ -1,4 +1,6 @@
 
+import { useContext } from "react";
+import CartContext from "../../store/CartContext";
 import "./Meals.css";
 
 const DUMMY_MEALS = [
@@ -29,8 +31,21 @@ const DUMMY_MEALS = [
 ];
 
 function Meals() {
-  function submitHandler(event) {
+  const cartCtx = useContext(CartContext);
+
+  function submitHandler(event, meal) {
     event.preventDefault();
+
+    const enteredAmount = event.target.amount.value;
+    const amount = +enteredAmount;
+
+    cartCtx.addItem({
+      id: meal.id,
+      name: meal.name,
+      description: meal.description,
+      price: meal.price,
+      amount: amount,
+    });
   }
 
   return (
@@ -47,11 +62,14 @@ function Meals() {
             </p>
           </div>
 
-          <form onSubmit={submitHandler}>
+          <form
+            onSubmit={(event) => submitHandler(event, meal)}
+          >
             <div className="meal-form">
               <label htmlFor={meal.id}>Amount</label>
               <input
                 id={meal.id}
+                name="amount"
                 type="number"
                 min="1"
                 max="5"
